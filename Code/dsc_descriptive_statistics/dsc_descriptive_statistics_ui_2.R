@@ -20,6 +20,10 @@ tagList(
         "How many pans did you run? This corresponds to the number of files you upload. Standard deviations are only calculated for three or more pans.",
         choices = c("2", "3", "4", "5"),
         selected = "3"), 
+      fileInput(
+        ns("files"),
+        "What files do you want to analyze?",
+        multiple = TRUE),
       selectInput(
         ns("heatingCycle"),
         "How many heating or cooling ramps did you run? Your data will be grouped per ramp.",
