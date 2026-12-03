@@ -13,7 +13,7 @@ for using this app, your data must already be in specifically formatted Word tab
 and documents.  
 
 2. **Quasi-Isothermal modulated DSC deconvolution**: this type of analysis is not 
-always present in all DSC software packages (such as TRIOS®), hence the need for 
+always present in all DSC software packages, hence the need for 
 a user-friendly app to do this. The input required here is an Excel with your
 raw modulated heat flow, modulated temperature, and time. 
 
@@ -240,7 +240,7 @@ The way the equations for THF, RHF, and NRHF were derived here was not strictly 
 
 7. *MODULATED DSC® (MDSC®): HOW DOES IT WORK?* TA Instruments.
 
-# Tutorial for DSC descriptive statistics
+# Tutorial for DSC descriptive statistics (TRIOS® - specific)
 
 ## Function
 The main goal of this application is to speed up DSC data analysis. Since it is compatible with TRIOS, this software can also be used to analyze data from other applications, such as thermogravimetric analysis or viscosity measurements - as long as the data is generated as specified in the input section. The program simply groups the input into several categories and calculates means, standard deviations (or spreads in the case of only 2 data points), and relative standard deviations (or relative spreads).
