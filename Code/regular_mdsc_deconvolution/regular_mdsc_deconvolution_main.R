@@ -302,28 +302,7 @@ normal_mDSC_server <- function(id) {
         reactiveInputs$ExcelDSC <- input$Excel_DSC$datapath
         import <- 2
         
-        error_handling_regmDSC(reactiveInputs, import)
-        
-        output$errorMessage <- renderText({
-          if (!is.null(msg)) {
-            msg
-          } else if (!is.null(attr(Excel, "comment"))) {
-            (attr(Excel, "comment"))
-          } else {""
-          }
-        })
-        
-        if (!is.null(msg)) hidePageSpinner()
-        
-        DSC <- excel_cleaner(reactiveInputs$ExcelmDSC, reactiveInputs$sheet, 
-                             reactiveInputs$HFcalcextra, reactiveInputs$compare,
-                             import)
-        
-        
-        # Update the error message output (this triggers UI update)
-        if(typeof(Excel) == "character") {
-          msg <- Excel
-        }
+        msg <- error_handling_regmDSC(reactiveInputs, import)
         
         output$errorMessage <- renderText({
           if (!is.null(msg)) {
@@ -338,8 +317,31 @@ normal_mDSC_server <- function(id) {
         
         req(is.null(msg))
         
+        Excel_standardDSC <- excel_cleaner(reactiveInputs$ExcelDSC, reactiveInputs$sheet2, 
+                             reactiveInputs$HFcalcextra, reactiveInputs$compare,
+                             import)
         
-        calculationMinMaxResultsDSC <- calculate_heatflow_min_max_DSC(DSC, extremaDf, 
+        
+        # Update the error message output (this triggers UI update)
+        if(typeof(Excel_standardDSC) == "character") {
+          msg <- Excel_standardDSC
+        }
+        
+        output$errorMessage <- renderText({
+          if (!is.null(msg)) {
+            msg
+          } else if (!is.null(attr(Excel_standardDSC, "comment"))) {
+            (attr(Excel_standardDSC, "comment"))
+          } else {""
+          }
+        })
+        
+        if (!is.null(msg)) hidePageSpinner()
+        
+        req(is.null(msg))
+        
+        
+        calculationMinMaxResultsDSC <- calculate_heatflow_min_max_DSC(Excel_standardDSC, extremaDf, 
                                                                       reactiveInputs$RHFCalcDenominator,
                                                                       reactiveInputs$heatingRate)
         reactiveInputs$calculationMinMaxResultsDSC <- calculationMinMaxResultsDSC

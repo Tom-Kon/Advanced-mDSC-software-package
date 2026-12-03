@@ -7,9 +7,16 @@ excel_cleaner <- function(Excel, sheet, HFcalcextra, compare, import) {
   sheet <- as.numeric(sheet)
   
   if (length(excel_sheets(Excel)) < sheet) {
-    msg <- paste0("Error: you're trying to select a sheet that does not exist. You Excel only has ", 
-                  length(excel_sheets(Excel)), " sheet(s), while you're trying to select sheet number ",
-                  sheet)
+    if (import == 1){
+      msg <- paste0("Error: you're trying to select a sheet that does not exist. You modulated DSC Excel only has ", 
+                    length(excel_sheets(Excel)), " sheet(s), while you're trying to select sheet number ",
+                    sheet)
+    } else{
+      msg <- paste0("Error: you're trying to select a sheet that does not exist. You standard DSC Excel only has ", 
+                    length(excel_sheets(Excel)), " sheet(s), while you're trying to select sheet number ",
+                    sheet)
+    }
+
     return(msg)
   }  
   
@@ -54,12 +61,12 @@ excel_cleaner <- function(Excel, sheet, HFcalcextra, compare, import) {
     if(HFcalcextra) {
       
       if (length(headers[idxhf]) == 0) {
-        msg <- "Error: there is no total heat flow column in your Excel sheet, or you may have selected the wrong sheet."
+        msg <- "Error: there is no total heat flow column in your selected modulated DSC Excel sheet, or you may have selected the wrong sheet."
         return(msg)
       }
       
       if (length(headers[idxtemp]) == 0) {
-        msg <- "Error: there is no temperature column in your Excel sheet, or you may have selected the wrong sheet."
+        msg <- "Error: there is no temperature column in your selected modulated DSC Excel sheet, or you may have selected the wrong sheet."
         return(msg)
       }      
     
@@ -69,24 +76,19 @@ excel_cleaner <- function(Excel, sheet, HFcalcextra, compare, import) {
   if(import == 2) {
     if(compare) {
      if (length(headers[idxhf]) == 0) {
-        msg <- "Error: there is no total heat flow column in your Excel sheet, or you may have selected the wrong sheet."
+        msg <- "Error: there is no total heat flow column in your selected standard DSC Excel sheet, or you may have selected the wrong sheet."
         return(msg)
       }
       
       if (length(headers[idxtemp]) == 0) {
-        msg <- "Error: there is no temperature column in your Excel sheet, or you may have selected the wrong sheet."
+        msg <- "Error: there is no temperature column in your selected standard DSC Excel sheet, or you may have selected the wrong sheet."
         return(msg)
       } 
     }    
   }
   
   if (length(headers[idxtime]) == 0) {
-    msg <- "Error: there is no time column in your selected Excel sheet, or you may have selected the wrong sheet."
-    return(msg)
-  }
-  
-  if (length(headers[idxModhf]) == 0) {
-    msg <- "Error: there is no modulated heat flow column in your selected Excel sheet, or you may have selected the wrong sheet."
+    msg <- "Error: there is no time column in your selected standard DSC Excel sheet, or you may have selected the wrong sheet."
     return(msg)
   }
   
