@@ -1,5 +1,4 @@
-options(shiny.maxRequestSize = 100 * 1024^2)  # 100 MB limit
-
+options(shiny.maxRequestSize = 100 * 1024^2) #Increase upload limit.
 configUI1<- function(ns) {
   tagList(
     fluidRow(

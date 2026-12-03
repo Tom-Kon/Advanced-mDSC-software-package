@@ -33,7 +33,7 @@ quasi_isothermal_NRHF_plot <- function(results, modulationsBack, fileName) {
                              breaks = scales::pretty_breaks(n = num_ticks)) +  # Set the number of x-axis ticks
           scale_y_continuous(
             expand = c(0.0002, 0.0002) # Remove space between plot and y-axis
-          )  # This ensures the y-axis covers the full range of your data with extra space at the top
+          )  # This ensures the y-axis covers the full range of the data with extra space at the top
 
  return(NRHF_p)  # <--- Ensure the function returns the ggplot object
  }
@@ -70,7 +70,7 @@ quasi_isothermal_RevCp_plot <- function(results, modulationsBack, fileName) {
                          breaks = scales::pretty_breaks(n = num_ticks)) +  # Set the number of x-axis ticks
       scale_y_continuous(
         expand = c(0.0002, 0.0002) # Remove space between plot and y-axis
-      )  # This ensures the y-axis covers the full range of your data with extra space at the top
+      )  # This ensures the y-axis covers the full range of the data with extra space at the top
 
   return(RevCp_p)  # <--- Ensure the function returns the ggplot object
     
@@ -109,7 +109,7 @@ quasi_isothermal_Manual_RevCp_plot <- function(resultsNoFT, modulationsBack, fil
                        breaks = scales::pretty_breaks(n = num_ticks)) +  # Set the number of x-axis ticks
     scale_y_continuous(
       expand = c(0, 0)  # Remove space between plot and y-axis
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
   
   return(manRevCp_p)  # <--- Ensure the function returns the ggplot object
 }

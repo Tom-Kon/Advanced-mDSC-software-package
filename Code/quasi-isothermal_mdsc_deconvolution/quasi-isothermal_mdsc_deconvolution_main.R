@@ -26,7 +26,7 @@ quasiIsotherm_ui <- function(id) {
 
     
     # theme = bs_theme(preset = "lumen"),
-    inverse = FALSE,  # if you want a dark navbar style; remove if not needed
+    inverse = FALSE,
     tabPanel(
       title = "Input",
       id = ns("input"),
@@ -72,10 +72,8 @@ mdsc_quasiIso_server <- function(id) {
     disable("nonFTrevCpdownload")
     disable("allPlotsDownload")
     
-    # Create a reactiveValues object to store inputs
     reactiveInputs <- reactiveValues()
     
-    # This part is separate and independent of your server logic
     observeEvent(input$analyze, {
       
       showPageSpinner()
@@ -115,7 +113,7 @@ mdsc_quasiIso_server <- function(id) {
       
       if (!is.null(msg)) hidePageSpinner()
       
-      req(is.null(msg))  # Exit here if there's an error
+      req(is.null(msg))
       
       # Call the processing function and store results in reactive value
       results <- processDSC(
@@ -140,7 +138,7 @@ mdsc_quasiIso_server <- function(id) {
         
         if (!is.null(msg)) hidePageSpinner()
         
-        req(is.null(msg))  # Exit here if there's an error
+        req(is.null(msg))
       }
       
       if(!is.null(attr(results, "comment"))) {
@@ -187,7 +185,7 @@ mdsc_quasiIso_server <- function(id) {
         return(NULL)
       }
       
-      req(is.null(msg))  # Exit here if there's an error
+      req(is.null(msg))
       
       reactiveInputs$results <- processDSCrecalc(
         fileName = reactiveInputs$fileName,

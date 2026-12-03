@@ -11,23 +11,22 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
   
   # ---- 1. Load and pre-process the data -------------------------------
   originalData <- excel_cleaner(Excel, sheet, startingTemp)
-  if (is.character(originalData))           # excel_cleaner already returned a message
+  if (is.character(originalData))          
     return(originalData)
   
   #Perform a series of checks mainly to ensure that the user picked the right startingTemp
   temps <- originalData$modTemp
   n_max <- 0.5 * isothermLength * sampling * 60   # cap at available rows
-  
-  ok <- FALSE                                                # flag we'll set to TRUE if all checks pass
+  ok <- FALSE
   
   for (i in seq_len(n_max)) {
     
     ## slice *by index*, not by value
     window <- temps[i:n_max]
     
-    win_min  <- min(window, na.rm = TRUE)                    # the minimum *value*
-    in_band <- all(window >= win_min) &&                                 # allow the min itself
-               all(window <= win_min + 1.05 * setAmplitude)               #   ″
+    win_min  <- min(window, na.rm = TRUE)
+    in_band <- all(window >= win_min) &&
+               all(window <= win_min + 1.05 * setAmplitude)
 
     if (in_band) {
       window <- temps[i+(0.1 * isothermLength * sampling * 60): n_max+(0.1 * isothermLength * sampling * 60)]
@@ -35,7 +34,7 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
 
       ## is avgtemp within ± stepSize/4 of startingTemp?
       if (abs(avgtemp - startingTemp) <= 0.20) {
-        ok <- TRUE                                           # looks good – stop checking
+        ok <- TRUE                                          
         break
       }
     }
@@ -67,7 +66,6 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
   originalDataFilteredUniquePatterns <- originalDataFilteredUnique %>%
     mutate(pattern = floor((modTemp - startingTemp + setAmplitude + tempMarginFirstCleanup)/ stepSize))
   
-  # Apply your duplicate-filtering function (already defined in your code)
   isolatedPatterns <- filter_duplicates(originalDataFilteredUniquePatterns)
   
   #Generate extremaDfIntermediate
@@ -76,7 +74,7 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
     summarise(extrema_info = list(locate_extrema(modHeatFlow, time, modTemp))) %>% 
     unnest(cols = c(extrema_info))
   
-  # Then proceed with your cleaning steps – note that you must run your functions that delete data etc.
+  # Cleaning steps
   deleteLastMax <- delete_data_after_last_maximum(isolatedPatterns, extremaDfIntermediate, 
                                                   stepSize, startingTemp, sampling, period, 
                                                   pointsDistanceMinimumMargin)
@@ -95,7 +93,7 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
   TRef <- finalDataForAnalysis$pattern*stepSize+startingTemp
   finalDataForAnalysis <- cbind(finalDataForAnalysis, TRef)
 
-  # Apply the function to your extremaDfAfterDeleteMax data
+  # Apply the function to extremaDfAfterDeleteMax data
   finalAnalysisExtrema <- delete_extrema_until_equil(extremaDfAfterDeleteMax, deleteLastMax, period, modulationsBack)
   
   #Some more error handling regarding modulationsBack
@@ -118,7 +116,7 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
     group_by(pattern) %>%
     summarise(
       n_points = n(),
-      time_vector = list(time),    # store time data (in minutes)
+      time_vector = list(time),
       # FFT for DC component:
       fft_result_dc = list(fft(modHeatFlow)),
       # For the first harmonic, process the data before FFT:
@@ -142,17 +140,14 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
         list(fft = fft(padded_signal), cg = coherent_gain)
       })
     ) %>%
-    # Now, compute dt for each group and perform the interpolation:
+    # Compute dt (in s) for each group and perform the interpolation:
     mutate(
-      # Compute dt (in seconds) from the time vector.
-      # Since 'time' is in minutes, multiply the mean difference by 60.
       dt_group = map_dbl(time_vector, ~ mean(diff(.x)) * 60),
       
       # DC component remains unchanged:
       NRHF = map2_dbl(fft_result_dc, n_points, ~ Re(.x[1]) / .y),
       
-      # Compute the first harmonic with quadratic (peak) interpolation,
-      # and correct for the amplitude reduction due to the Hanning window.
+      # Compute the first harmonic with quadratic (peak) interpolation and correct for the amplitude reduction due to the Hanning window.
       first_harmonic = pmap_dbl(
         list(fft_result_harm, n_points, dt_group),
         function(fft_h_data, n_points, dt_group) {
@@ -161,7 +156,6 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
           cg <- fft_h_data$cg
           
           padded_length <- length(fft_h)
-          # Build frequency axis using the group-specific dt:
           freqs <- seq(0, padded_length - 1) / (padded_length * dt_group)
           # Target modulation frequency in Hz:
           mod_freq <- 1 / period 
@@ -196,7 +190,7 @@ processDSC <- function(fileName, Excel, sheet, export, startingTemp, stepSize,
   
     #3. Manual RevCp calculation
     
-    # Now average the heat_flow values per pattern
+    # Average the heat_flow values per pattern
     average_heat_maxima <- finalAnalysisExtrema %>%
       filter(type == "maxima") %>%
       group_by(pattern) %>%

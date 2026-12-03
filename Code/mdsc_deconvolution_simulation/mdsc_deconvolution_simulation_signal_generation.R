@@ -115,7 +115,7 @@ signal_generation <- function(reactiveInputs, timeGen) {
     mutate(
       MHF = case_when(
         TRef < locationTgTHF[1] ~ BaseBeforeTg,
-        isTg ~ BaseBeforeTgShort[length(BaseBeforeTgShort)] + HfTg,  # Ensure 'isTg' is correctly referenced
+        isTg ~ BaseBeforeTgShort[length(BaseBeforeTgShort)] + HfTg, 
         TRef > locationTgTHF[2] ~ BaseAfterTg
       )
     ) %>%

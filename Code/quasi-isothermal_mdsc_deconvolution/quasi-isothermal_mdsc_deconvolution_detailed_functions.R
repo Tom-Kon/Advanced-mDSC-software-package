@@ -72,7 +72,7 @@ excel_cleaner <- function(Excel, sheet, startingTemp) {
         # Replace commas with dots, then convert to numeric
         if (is.character(.)) as.numeric(gsub(",", ".", .)) else .
       })) %>%
-      setNames(headers) %>%                          # rename columns
+      setNames(headers) %>%                          
       mutate(across(everything(), as.numeric)) %>% # Ensure all columns are numeric
       drop_na()
   )
@@ -158,7 +158,7 @@ locate_extrema <- function(heat_flow_values, time_values, temperature_values) {
     if (i == (i - window_size) + which.min(local_window) - 1) {  # Ensure unique min
       minima_indices <- c(minima_indices, i)
       minima_times <- c(minima_times, time_values[i])
-      minima_temps <- c(minima_temps, temperature_values[i])  # Fixed this line
+      minima_temps <- c(minima_temps, temperature_values[i])
       minima_HFs <- c(minima_HFs, heat_flow_values[i])
     }
   }
@@ -306,7 +306,6 @@ delete_data_after_last_maximum <- function(isolatedPatterns, extremaDfIntermedia
 
 # Define a function to only keep data after an equilibrium is reached
 delete_data_until_equil <- function(extremaDfAfterDeleteMax, deleteLastMax, period, modulationsBack) {
-  # Initialize an empty dataframe to store the filtered results
   finalDataForAnalysis <- data.frame()
 
   # Loop through each pattern to apply the deletion condition

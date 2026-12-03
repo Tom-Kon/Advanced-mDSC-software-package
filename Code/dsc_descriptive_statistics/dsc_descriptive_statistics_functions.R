@@ -71,7 +71,7 @@ analysisAndExcel <- function(input, extraInput) {
 
   # Further error handling: check the number of tables in the document and the user-specified number
   if (length(get(paste0("tablesDoc", 1))) != sum(numTables)) {
-    msg <- "Error: It seems that the sum of the number of tables you said the document has via the dropdown menus doesn't match the real number of tables in the document. Please check your input and try again."
+    msg <- paste0("Error: It seems that the sum of the number of tables you said the document has via the dropdown menus doesn't match the real number of tables in the document. Your input has ", length(get(paste0("tablesDoc", 1))), " tables in total, whereas you indicated that your input has ", sum(numTables), " tables in total. Please check your input and try again.")
     return(msg)
   }
   

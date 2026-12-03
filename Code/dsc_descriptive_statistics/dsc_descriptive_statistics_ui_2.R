@@ -17,12 +17,12 @@ tagList(
       6,
       selectInput(
         ns("pans"),
-        "How many pans did you run?",
+        "How many pans did you run? This corresponds to the number of files you upload.",
         choices = c("2", "3", "4", "5"),
         selected = "1"), 
       selectInput(
         ns("heatingCycle"),
-        "How many heating cycles did you run?",
+        "How many heating or cooling ramps did you run? Your data will be grouped per ramp.",
         choices = c("1", "2", "3", "4"),
         selected= "1"),  
       uiOutput(ns("tablesDropdowns")),

@@ -72,7 +72,6 @@ mdsc_analyzer_server <- function(id) {
         updateNavbarPage(session, "tabs", selected = "outputInputTab")
       })
       
-      #This file will now *define* a function
       ns <- session$ns
       
       # Define reactive values inside the scope

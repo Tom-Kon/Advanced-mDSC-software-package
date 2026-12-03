@@ -97,8 +97,8 @@ excel_cleaner <- function(Excel, sheet, HFcalcextra, compare, import) {
         # Replace commas with dots, then convert to numeric
         if (is.character(.)) as.numeric(gsub(",", ".", .)) else .
       })) %>%
-      setNames(headers) %>%                          # rename columns
-      mutate(across(everything(), as.numeric)) %>% # Ensure all columns are numeric
+      setNames(headers) %>%
+      mutate(across(everything(), as.numeric)) %>%
       drop_na()
   )
   

@@ -122,7 +122,7 @@ mdsc_sim_server <- function(id) {
           )
         })
       } else {
-        output$gaussians <- renderUI(NULL)  # Clear if zero
+        output$gaussians <- renderUI(NULL)
       }
     })
     
@@ -177,7 +177,7 @@ mdsc_sim_server <- function(id) {
           }, error = function(e) NA)
         }
         
-        ## error-handling only: if ANY element is NA, nuke the whole list
+        # error-handling only: if ANY element is NA, nuke the whole list
         if (any(vapply(reactiveInputs$gaussianList,
                        function(x) length(x) == 1 && is.na(x),
                        logical(1L)))) {
@@ -343,7 +343,7 @@ mdsc_sim_server <- function(id) {
     
     # Render the plot using the reactive sample_results
     output$plot <- renderPlotly({
-      req(reactiveInputs$finaldf)  # Ensure results exist
+      req(reactiveInputs$finaldf)  
       req(reactiveInputs$noFTcalc)
       res <- reactiveInputs$finaldf
       res2 <- reactiveInputs$noFTcalc

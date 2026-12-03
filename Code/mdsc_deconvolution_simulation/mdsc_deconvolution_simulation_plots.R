@@ -5,7 +5,6 @@ MHFplots <- function(results, subtitle) {
   
   # Create each ggplot object with the specified names
   MHF_and_baselinecorr_MHF <- ggplot(results) +
-    # geom_line(data = results, aes(x = TRef, y = BaselinecorrMHFNotEven), color = "blue", size = 1) +
     geom_line(data = results, aes(x = TRef, y = MHF), color = "blue", linewidth = 1.5) +
     labs(title = "Initial modulated heat flow and baseline-corrected modulated heat flow",
          subtitle = subtitle,
@@ -32,7 +31,7 @@ MHFplots <- function(results, subtitle) {
     scale_y_continuous(
       expand = c(0.0002, 0.0002), # Remove space between plot and y-axis
       breaks = scales::pretty_breaks(n = num_ticks_y)
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
   
   return(MHF_and_baselinecorr_MHF)  
 }
@@ -73,7 +72,7 @@ overlayplot <- function(results, subtitle) {
     scale_y_continuous(
       expand = c(0.0002, 0.0002), # Remove space between plot and y-axis
       breaks = scales::pretty_breaks(n = num_ticks_y)
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
 
   return(Overlay)  
   
@@ -106,7 +105,7 @@ smoothedTHFplot <- function(results, subtitle) {
     scale_y_continuous(
       expand = c(0.0002, 0.0002), # Remove space between plot and y-axis
       breaks = scales::pretty_breaks(n = num_ticks_y)
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
 
   return(Smoothed_THF)  
 }
@@ -141,7 +140,7 @@ smoothedRHFplot <- function(results, subtitle) {
     scale_y_continuous(
       expand = c(0.0002, 0.0002), # Remove space between plot and y-axis
       breaks = scales::pretty_breaks(n = num_ticks_y)
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
 
   return(Smoothed_RHF)
 }  
@@ -173,7 +172,7 @@ smoothedNRHFplot <- function(results, subtitle) {
     scale_y_continuous(
       expand = c(0.0002, 0.0002), # Remove space between plot and y-axis
       breaks = scales::pretty_breaks(n = num_ticks_y)
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
   
   return(Smoothed_NRHF)
 } 
@@ -209,7 +208,7 @@ RHFnoFT <- function(res2, subtitle) {
     scale_y_continuous(
       expand = c(0.0002, 0.0002), # Remove space between plot and y-axis
       breaks = scales::pretty_breaks(n = num_ticks_y)
-    )  # This ensures the y-axis covers the full range of your data with extra space at the top
+    )  # This ensures the y-axis covers the full range of the data with extra space at the top
   
   return(RHFextracalc)  
 }

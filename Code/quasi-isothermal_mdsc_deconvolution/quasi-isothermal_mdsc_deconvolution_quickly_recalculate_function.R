@@ -48,17 +48,13 @@ processDSCrecalc <- function(fileName, results, modulationsBack, period, setAmpl
         list(fft = fft(padded_signal), cg = coherent_gain)
       })
     ) %>%
-    # Now, compute dt for each group and perform the interpolation:
+    # Now, compute dt (in s) for each group and perform the interpolation:
     mutate(
-      # Compute dt (in seconds) from the time vector.
-      # Since 'time' is in minutes, multiply the mean difference by 60.
       dt_group = map_dbl(time_vector, ~ mean(diff(.x)) * 60),
       
-      # DC component remains unchanged:
       NRHF = map2_dbl(fft_result_dc, n_points, ~ Re(.x[1]) / .y),
       
-      # Compute the first harmonic with quadratic (peak) interpolation,
-      # and correct for the amplitude reduction due to the Hanning window.
+      # Compute the first harmonic with quadratic (peak) interpolation, and correct for the amplitude reduction due to the Hanning window.
       first_harmonic = pmap_dbl(
         list(fft_result_harm, n_points, dt_group),
         function(fft_h_data, n_points, dt_group) {
@@ -67,7 +63,6 @@ processDSCrecalc <- function(fileName, results, modulationsBack, period, setAmpl
           cg <- fft_h_data$cg
           
           padded_length <- length(fft_h)
-          # Build frequency axis using the group-specific dt:
           freqs <- seq(0, padded_length - 1) / (padded_length * dt_group)
           # Target modulation frequency in Hz:
           mod_freq <- 1 / period
@@ -88,8 +83,7 @@ processDSCrecalc <- function(fileName, results, modulationsBack, period, setAmpl
             delta <- ifelse(denominator == 0, 0, 0.5 * (y1 - y3) / denominator)
             amp <- y2 - 0.25 * (y1 - y3) * delta
           }
-          # Multiply by 2 (for symmetric negative frequencies),
-          # normalize by original n_points, and correct for the window's coherent gain:
+          # Multiply by 2 (for symmetric negative frequencies), normalize by original n_points, and correct for the window's coherent gain:
           (2 / cg) * amp / n_points
         }
       ),

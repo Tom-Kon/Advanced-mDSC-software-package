@@ -1,6 +1,6 @@
 equal_y_val <- function(signalGen) {
   # ---- 2. Resample Data to be Equally Spaced in Y over Full Cycles ----
-  # Because sin(x) is not monotonic over a full cycle, we split it into monotonic segments.
+  # Because sin(x) is not monotonic over a full cycle, it is split into monotonic segments.
   ds <- diff(signalGen$MHF)
   sgn <- sign(ds)
   

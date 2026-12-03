@@ -336,7 +336,7 @@ normal_mDSC_server <- function(id) {
         
         if (!is.null(msg)) hidePageSpinner()
         
-        req(is.null(msg))  # Exit here if there's an error
+        req(is.null(msg))
         
         
         calculationMinMaxResultsDSC <- calculate_heatflow_min_max_DSC(DSC, extremaDf, 
