@@ -58,12 +58,12 @@ server <- function(input, output, session) {
     reactive_inputs$saveExcel <- as.logical(input$saveExcel)
     
     # Store numerical/text inputs with proper reactive evaluation
-    reactive_inputs$period <- eval(parse(text = input$period_in))  # Assuming input is numeric
-    reactive_inputs$stepSize <- eval(parse(text = input$step_size_in))
-    reactive_inputs$isothermLength <- eval(parse(text = input$isotherm_length_in))
-    reactive_inputs$startingTemp <- eval(parse(text = input$starting_temp_in))
-    reactive_inputs$modulations_back <- eval(parse(text = input$modulations_back_in))
-    reactive_inputs$setAmplitude <- eval(parse(text = input$setAmplitude_in))
+    reactive_inputs$period <- as.numeric(input$period_in)  # Assuming input is numeric
+    reactive_inputs$stepSize <- as.numeric(input$step_size_in)
+    reactive_inputs$isothermLength <- as.numeric(input$isotherm_length_in)
+    reactive_inputs$startingTemp <- as.numeric(input$starting_temp_in)
+    reactive_inputs$modulations_back <- as.numeric(input$modulations_back_in)
+    reactive_inputs$setAmplitude <- as.numeric(input$setAmplitude_in)
 
   })
   
@@ -104,7 +104,7 @@ server <- function(input, output, session) {
   observeEvent(input$recalc, {
     source("quickly recalculate for different mods.R")
     
-    reactive_inputs$modulations_back <- eval(parse(text = input$modulations_back_in_new))
+    reactive_inputs$modulations_back <- as.numeric(input$modulations_back_in_new)
     
     reactive_inputs$sample_results <- processDSCrecalc(
       fileName = reactive_inputs$fileName,

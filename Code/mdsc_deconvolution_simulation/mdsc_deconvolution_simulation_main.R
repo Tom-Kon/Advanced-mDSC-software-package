@@ -136,21 +136,21 @@ mdsc_sim_server <- function(id) {
       output$errorMessage <- NULL
       output$succesMessage <- NULL
       
-      reactiveInputs$sampling <- eval(parse(text = input$sampling))
-      reactiveInputs$startTemp <- eval(parse(text = input$startTemp))
-      reactiveInputs$endTemp <- eval(parse(text = input$endTemp))
-      reactiveInputs$period <- eval(parse(text = input$period))
-      reactiveInputs$heatRate <- eval(parse(text = input$heatRate))/60
-      reactiveInputs$Atemp <- eval(parse(text = input$Atemp))
-      reactiveInputs$phase <- eval(parse(text = input$phase))
-      reactiveInputs$loessAlpha <- eval(parse(text = input$loessAlpha))
+      reactiveInputs$sampling <- as.numeric(input$sampling)
+      reactiveInputs$startTemp <- as.numeric(input$startTemp)
+      reactiveInputs$endTemp <- as.numeric(input$endTemp)
+      reactiveInputs$period <- as.numeric(input$period)
+      reactiveInputs$heatRate <- as.numeric(input$heatRate)/60
+      reactiveInputs$Atemp <- as.numeric(input$Atemp)
+      reactiveInputs$phase <- as.numeric(input$phase)
+      reactiveInputs$loessAlpha <- as.numeric(input$loessAlpha)
       
-      reactiveInputs$deltaRevCpPreTg <- eval(parse(text = input$deltaRevCpPreTg))
-      reactiveInputs$deltaRevCpPostTg <- eval(parse(text = input$deltaRevCpPostTg))
-      reactiveInputs$startRevCpPreTg <- eval(parse(text = input$startRevCpPreTg))
-      reactiveInputs$deltaCpPreTg <- eval(parse(text = input$deltaCpPreTg))
-      reactiveInputs$deltaCpPostTg <- eval(parse(text = input$deltaCpPostTg))
-      reactiveInputs$StartCpTempPreTg <- eval(parse(text = input$StartCpTempPreTg))
+      reactiveInputs$deltaRevCpPreTg <- as.numeric(input$deltaRevCpPreTg)
+      reactiveInputs$deltaRevCpPostTg <- as.numeric(input$deltaRevCpPostTg)
+      reactiveInputs$startRevCpPreTg <- as.numeric(input$startRevCpPreTg)
+      reactiveInputs$deltaCpPreTg <- as.numeric(input$deltaCpPreTg)
+      reactiveInputs$deltaCpPostTg <- as.numeric(input$deltaCpPostTg)
+      reactiveInputs$StartCpTempPreTg <- as.numeric(input$StartCpTempPreTg)
       
 
       reactiveInputs$locationTgTHF <- tryCatch({
