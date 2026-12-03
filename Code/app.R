@@ -1,17 +1,4 @@
-if (requireNamespace("rstudioapi", quietly = TRUE) &&
-    rstudioapi::isAvailable()) {
-  tryCatch({
-    setwd(dirname(rstudioapi::getActiveDocumentContext()$path))
-  }, error = function(e) {
-    setwd(normalizePath("."))
-  })
-} else {
-  setwd(normalizePath("."))
-}
-
 source("overarching_app/router_setup.R")
-
-
 home_page <- div(
   tags$div(
     navbarPage(
