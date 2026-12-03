@@ -13,10 +13,6 @@ fluidPage(
   fluidRow(
     column(
       6,
-      fileInput(
-        ns("files"),
-        "What files do you want to analyze?",
-        multiple = TRUE),
       textInput(ns("sampleName"), "Sample Name"),
     ),
     column(
