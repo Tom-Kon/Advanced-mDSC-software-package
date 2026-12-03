@@ -62,7 +62,7 @@ mdsc_sim_ui <- function(id) {
     ),
     
     tabPanel(
-      title = "Tutorial",
+      title = "Documentation",
       icon = icon("book", class = "fa-solid"),
       fluidPage(
         withMathJax(

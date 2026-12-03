@@ -50,7 +50,7 @@ quasiIsotherm_ui <- function(id) {
       fluidPage(configUI3(ns))
     ), 
     tabPanel(
-      title = "Tutorial",
+      title = "Documentation",
       icon = icon("book", class = "fa-solid"),
       fluidPage(
         withMathJax(

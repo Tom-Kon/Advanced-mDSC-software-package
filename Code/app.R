@@ -98,7 +98,7 @@ home_page <- div(
       ), 
       
       tabPanel(
-        title = "Tutorial",
+        title = "Documentation",
         icon = icon("book", class = "fa-solid"),
         fluidPage(
           withMathJax(
