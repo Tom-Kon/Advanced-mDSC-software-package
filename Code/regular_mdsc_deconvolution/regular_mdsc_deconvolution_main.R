@@ -249,7 +249,7 @@ normal_mDSC_server <- function(id) {
       
       reactiveInputs$RHFCalcDenominator <- reactiveInputs$setAmplitude*2*pi/reactiveInputs$period
       
-      Excel <- excel_cleaner(reactiveInputs$ExcelmDSC, reactiveInputs$sheet, reactiveInputs$HFcalcextra, reactiveInputs$compare,import)
+      Excel <- excel_cleaner_regularmDSC(reactiveInputs$ExcelmDSC, reactiveInputs$sheet, reactiveInputs$HFcalcextra, reactiveInputs$compare,import)
       
       # Update the error message output (this triggers UI update)
       if(typeof(Excel) == "character") {
@@ -273,9 +273,9 @@ normal_mDSC_server <- function(id) {
       
       
       #Apply functions for non-FT calculation
-      extremaDf <-locate_extrema(Excel$modHeatFlow, Excel$time, Excel$temperature)
-      counts <- count_extrema(extremaDf)
-      calculationMinMaxResults <- calculate_heatflow_min_max(extremaDf, 
+      extremaDf <-locate_extrema_regmDSC(Excel$modHeatFlow, Excel$time, Excel$temperature)
+      counts <- count_extrema_regmDSC(extremaDf)
+      calculationMinMaxResults <- calculate_heatflow_min_max_regmDSC(extremaDf, 
                                                              reactiveInputs$RHFCalcDenominator, 
                                                              reactiveInputs$heatingRate)
       
@@ -292,7 +292,7 @@ normal_mDSC_server <- function(id) {
       }
 
       #Apply functions for FT calculation
-      reactiveInputs$calculate_fft <- calculate_fft(reactiveInputs$period, Excel,
+      reactiveInputs$calculate_fft <- calculate_fft_regmDSC(reactiveInputs$period, Excel,
                                                     reactiveInputs$RHFCalcDenominator, 
                                                     reactiveInputs$heatingRate)
       
@@ -317,7 +317,7 @@ normal_mDSC_server <- function(id) {
         
         req(is.null(msg))
         
-        Excel_standardDSC <- excel_cleaner(reactiveInputs$ExcelDSC, reactiveInputs$sheet2, 
+        Excel_standardDSC <- excel_cleaner_regularmDSC(reactiveInputs$ExcelDSC, reactiveInputs$sheet2, 
                              reactiveInputs$HFcalcextra, reactiveInputs$compare,
                              import)
         

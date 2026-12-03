@@ -3,7 +3,7 @@
 #some error hanlding in case the columns are not present. 
 #-----------------------------------------------------------------------------------------
 
-excel_cleaner <- function(Excel, sheet, HFcalcextra, compare, import) {
+excel_cleaner_regularmDSC <- function(Excel, sheet, HFcalcextra, compare, import) {
   sheet <- as.numeric(sheet)
   
   if (length(excel_sheets(Excel)) < sheet) {
@@ -159,7 +159,7 @@ excel_cleaner <- function(Excel, sheet, HFcalcextra, compare, import) {
 # Define the function to locate maxima and minima and output their indices and values
 #-----------------------------------------------------------------------------------------
 
-locate_extrema <- function(modHeatFlow_values, time_values, temperature_values) {
+locate_extrema_regmDSC <- function(modHeatFlow_values, time_values, temperature_values) {
   window_size <- 50  # Number of surrounding points to check
   
   maxima_indices <- c()
@@ -203,7 +203,7 @@ locate_extrema <- function(modHeatFlow_values, time_values, temperature_values) 
 #-----------------------------------------------------------------------------------------
 #Counting function
 #-----------------------------------------------------------------------------------------
-count_extrema <- function(extremaDf) {
+count_extrema_regmDSC <- function(extremaDf) {
   maxima_count <- sum(extremaDf$type == "maxima")
   minima_count <- sum(extremaDf$type == "minima")
   counts <- data.frame(maxima_count, minima_count)
@@ -213,7 +213,7 @@ count_extrema <- function(extremaDf) {
 #-----------------------------------------------------------------------------------------
 #Function defining the calculation based on the maxima and minima
 #-----------------------------------------------------------------------------------------
-calculate_heatflow_min_max <- function(extremaDf, RHFCalcDenominator, heatingRate) {
+calculate_heatflow_min_max_regmDSC <- function(extremaDf, RHFCalcDenominator, heatingRate) {
   
   # Check that the number of rows is even; if not, drop the last row
   if (nrow(extremaDf) %% 2 != 0) {
@@ -288,7 +288,7 @@ calculate_heatflow_min_max_THF <- function(extremaDf, RHFCalcDenominator, heatin
 #-----------------------------------------------------------------------------------------
 #Function defining the calculation based on the Fourier transform
 #-----------------------------------------------------------------------------------------
-calculate_fft <- function(period, Excel, RHFCalcDenominator, heatingRate) {
+calculate_fft_regmDSC <- function(period, Excel, RHFCalcDenominator, heatingRate) {
   
   dt <- mean(diff(Excel$time*60))
   freq <- 1/period
