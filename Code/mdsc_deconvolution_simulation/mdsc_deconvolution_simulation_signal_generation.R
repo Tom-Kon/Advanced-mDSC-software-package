@@ -71,8 +71,7 @@ signal_generation <- function(reactiveInputs, timeGen) {
   # Create a sequence for the gradual change in RevCp within the Tg regions
   epsilon <- 0.1
   numerator <- abs(log((4/epsilon - 2 + sqrt((4/epsilon - 2)^2-4))/2))
-  print(numerator)
-  
+
   deltaRHF <- (locationTgRHF[2] - locationTgRHF[1])/2
   kRHF <- numerator / (deltaRHF)
   deltaTHF <- (locationTgTHF[2] - locationTgTHF[1])/2
