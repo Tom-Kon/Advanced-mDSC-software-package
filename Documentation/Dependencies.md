@@ -6,11 +6,14 @@ The software depends on the following R packages:
 - docxtractr
 - gdata
 - grid
+- markdown
 - openxlsx
 - plotly
 - pracma
 - rstudioapi
 - shiny
+- shiny.router
+- shinycssloaders
 - shinyjs
 - shinythemes
 - signal
