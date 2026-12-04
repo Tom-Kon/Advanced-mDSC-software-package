@@ -85,6 +85,6 @@ Beyond this specific application, the methodology has proven useful for investig
 No generative AI was used in the architectural design, the mathematics (which are based on literature), the testing, and most of the code writing for the app. Some generative AI was used to speed up the writing of small blocks of code, to help find relevant documentation, and to improve writing quality in the manuscript. 
 
 # Acknowledgments
-The authors would like to acknowledge from Els Verdonck (TA Instruments) and Guy Van Assche (Vrije Universiteit Brussel) for providing help with the theoretical background of the software. Additionally, this research was funded through an FWO grant (1SH0S24N). 
+The authors would like to acknowledge Els Verdonck (TA Instruments) and Guy Van Assche (Vrije Universiteit Brussel) for providing help with the theoretical background of the software. Additionally, this research was funded through an FWO grant (1SH0S24N). 
 
 # References
